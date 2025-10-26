@@ -1,3 +1,5 @@
+#pragma once
+
 #include <iostream>
 #include <vector>
 #include <cmath>
@@ -15,28 +17,43 @@
 
 using namespace std;
 
+float l2_distance(const vector<float>& vec1, const vector<float>& vec2);
+
 struct Node {
+    uint32_t id;
+
     vector<float> data;
 
-    int max_level;
+    vector<vector<uint32_t>> neighbors_by_layer;
 
-    vector<Node*> neighbors;
-
-    Node(vector<float> data) {
+    Node(uint32_t id, const vector<float>& data, int max_level) {
+        this->id = id;
         this->data = data;
-        this->max_level = 0;
-        this->neighbors = {};
+        neighbors_by_layer.resize(max_level + 1);
     }
 };
 
-inline float distance(const Node& node1, const Node& node2) {
-    if(node1.data.size() != node2.data.size()) {
-        throw invalid_argument("Nodes have different dimensions");
+class NodeStorage {
+public:
+
+    vector<Node> nodes;
+
+    uint32_t add_node(const vector<float>& data, int max_level){
+        uint32_t id = nodes.size();
+        nodes.push_back(Node(id, data, max_level));
+        return id;
     }
-    float dist = 0;
-    for(int i = 0; i < node1.data.size(); i++) {
-        dist += (node1.data[i] - node2.data[i]) * (node1.data[i] - node2.data[i]);
+
+    Node& get_node(uint32_t id){
+        return nodes[id];
     }
-    return sqrt(dist);
-}
+
+    const Node& get_node(uint32_t id) const {
+        return nodes[id];
+    }
+
+    size_t size() const {
+        return nodes.size();
+    }
+};
 
