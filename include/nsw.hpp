@@ -25,7 +25,8 @@ public:
 
     NSW(int M = 16);
 
-    vector<DistancePair> search(const vector<float>& query, int k, int ef = 100) const;
+    vector<DistancePair> search(const vector<float>& query, size_t k, [[maybe_unused]] size_t ef = 100) const;
 
     void insert(const vector<float>& vector);
 };
+

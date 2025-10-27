@@ -1,4 +1,4 @@
-#include "nsw.hpp"
+#include "include/nsw.hpp"
 #include <queue>
 #include <unordered_set>
 #include <limits>
@@ -9,7 +9,7 @@ using namespace std;
 
 NSW::NSW(int M) : M(M), has_entry_point(false) {}
 
-vector<NSW::DistancePair> NSW::search(const vector<float>& query, int k, int ef) const {
+vector<NSW::DistancePair> NSW::search(const vector<float>& query, size_t k, [[maybe_unused]] size_t ef) const {
     // max heap to store the results
     priority_queue<DistancePair> results;
 
@@ -68,8 +68,8 @@ vector<NSW::DistancePair> NSW::search(const vector<float>& query, int k, int ef)
     return result_list;
 }
 
-void NSW::insert(const vector<float>& vector) {
-    uint32_t new_node_id = storage.add_node(vector, 0);
+void NSW::insert(const vector<float>& data) {
+    uint32_t new_node_id = storage.add_node(data, 0);
 
     if(!has_entry_point) {
         entry_point = new_node_id;
@@ -77,5 +77,14 @@ void NSW::insert(const vector<float>& vector) {
         return;
     }
 
-    Vector<DistancePair> results = search(vector, M, M);
+    vector<DistancePair> results = search(data, M, M);
+
+    Node& new_node = storage.get_node(new_node_id);
+    
+    for(const auto& [distance   , neighbor_id] : results) {
+        new_node.neighbors_by_layer[0].push_back(neighbor_id);
+        storage.get_node(neighbor_id).neighbors_by_layer[0].push_back(new_node_id);
+    }
+
 }
+

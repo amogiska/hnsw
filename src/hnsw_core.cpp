@@ -1,3 +1,4 @@
+#include "include/hnsw_core.hpp"
 #include <iostream>
 #include <vector>
 #include <cmath>
@@ -13,7 +14,6 @@
 #include <atomic>
 #include <memory>
 
-#include "hnsw_core.hpp"
 using namespace std;
 
 
@@ -22,7 +22,7 @@ float l2_distance(const vector<float>& vec1, const vector<float>& vec2){
         throw invalid_argument("Vectors have different dimensions");
     }
     float dist = 0;
-    for(int i = 0; i < vec1.size(); i++) {
+    for(size_t i = 0; i < vec1.size(); i++) {
         dist += (vec1[i] - vec2[i]) * (vec1[i] - vec2[i]);
     }
     return sqrt(dist);
