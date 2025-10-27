@@ -104,7 +104,8 @@ void HNSW::insert(const vector<float>& data) {
     uint32_t current_entry_point = entry_point_id;
     int current_max_level = max_level;
 
-    for(int level = current_max_level; level >= 0; --level) {
+    // Greedy search through layers above the new node's level to find entry point
+    for(int level = current_max_level; level > min(new_level, current_max_level); --level) {
         vector<DistancePair> results = search_layer(data, current_entry_point, level, 1);
         current_entry_point = results[0].second;
     }
@@ -114,7 +115,7 @@ void HNSW::insert(const vector<float>& data) {
         vector<DistancePair> results = search_layer(data, current_entry_point, level, ef_construction);
         current_entry_point = results[0].second;
 
-        size_t max_connections = (level == 0) ? M : M_max0;
+        size_t max_connections = (level == 0) ? M_max0 : M;
         size_t count = 0;
         for(const auto& [distance, neighbor_id] : results) {
             if(count++ >= max_connections) {
@@ -147,11 +148,13 @@ vector<HNSW::DistancePair> HNSW::search(const vector<float>& query, size_t k, si
 
     uint32_t current_entry_point_id = entry_point_id;
 
-    for(int level = max_level; level >= 0; --level) {
+    // Greedy search from top layer down to layer 1 to find entry point for layer 0
+    for(int level = max_level; level > 0; --level) {
         vector<DistancePair> results = search_layer(query, current_entry_point_id, level, 1);
         current_entry_point_id = results[0].second;
     }
 
+    // Search at layer 0 with larger ef to find k nearest neighbors
     vector<DistancePair> results_0 = search_layer(query, current_entry_point_id, 0, ef);
 
     vector<DistancePair> result_list;
