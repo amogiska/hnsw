@@ -1,4 +1,4 @@
-#include "include/nsw.hpp"
+#include "nsw.hpp"
 #include <queue>
 #include <unordered_set>
 #include <limits>

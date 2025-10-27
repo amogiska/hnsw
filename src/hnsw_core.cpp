@@ -1,4 +1,4 @@
-#include "include/hnsw_core.hpp"
+#include "hnsw_core.hpp"
 #include <iostream>
 #include <vector>
 #include <cmath>

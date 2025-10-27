@@ -1,4 +1,4 @@
-#include "include/nsw.hpp"
+#include "nsw.hpp"
 #include <iostream>
 #include <vector>
 #include <cmath>

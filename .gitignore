@@ -1,0 +1,19 @@
+# Build artifacts
+build/
+*.o
+*.out
+*.exe
+
+# IDE specific (personal settings)
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# macOS
+.DS_Store
+
+# Compiled executables
+nsw
+
