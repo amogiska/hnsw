@@ -30,8 +30,11 @@ $(BUILD_DIR)/%.o: $(SRC_DIR)/%.cpp
 	$(CXX) $(CXXFLAGS) -c -o $@ $<
 
 run: build
-	@echo "Running $(TARGET)..."
-	@./$(TARGET)
+	@echo "Running $(TARGET) with $(VECTORS) vectors..."
+	@./$(TARGET) $(VECTORS)
+
+# Default number of vectors if not specified
+VECTORS ?= 1000
 
 clean:
 	rm -rf $(BUILD_DIR)
