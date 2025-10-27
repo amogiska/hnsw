@@ -1,4 +1,4 @@
-#include "nsw.hpp"
+#include "../include/nsw.hpp"
 #include <queue>
 #include <unordered_set>
 #include <limits>
@@ -60,6 +60,7 @@ vector<NSW::DistancePair> NSW::search(const vector<float>& query, size_t k, [[ma
     }
 
     vector<DistancePair> result_list;
+    result_list.reserve(results.size());
     while(!results.empty()) {
         result_list.push_back(results.top());
         results.pop();
